@@ -327,7 +327,9 @@ Minecraft sendet Telemetriedaten an Mojang, etwa Spielereignisse, Leistungswerte
 
 **Behoben: Absturz auf Minecraft 26.3 mit Fabric API 0.168.0 oder neuer.** Fabric API 0.168.0+26.3 hat die interne Methode `KeyMappingRegistryImpl.registerKeyMapping` geändert (sie hat jetzt ein zusätzliches `KeyMappingContext`-Argument). Das Mixin, mit dem OpSec Tastenbelegungen von Mods erfasst, erwartete noch die alte Signatur. Deshalb stürzte das Spiel beim Start ab, sobald eine Mod eine Tastenbelegung registrierte (der Crash-Report nennt oft diese Mod, z. B. Flashback, statt OpSec). Das Mixin liest die Tastenbelegung jetzt aus dem Rückgabewert und funktioniert mit alten und neuen Fabric-API-Versionen. Die Builds für Minecraft 1.20–26.2 verhalten sich unverändert.
 
-**Getestet:** Client ohne Bildschirm auf 26.3 mit Fabric API 0.168.0 und 0.165.0: Alle 31 Mixin-Ziele laden, das Spiel startet, und Tastenbelegungen von Mods werden weiterhin erfasst. Alle Versionen bauen.
+**Behoben: Build für Minecraft 1.20.3–1.20.4.** Minecraft 1.20.3 hat Textkomponenten auf das Codec-System umgestellt. OpSecs alter Gson-Hook für eingehende Chat-Komponenten passte deshalb nicht mehr, und das Mixin schlug fehl, sobald Minecraft diese Klasse lud. Der Build für 1.20.3–1.20.4 nutzt jetzt denselben Codec-basierten Schutz wie 1.20.5+ (`ComponentSerialization.CODEC` wird umhüllt, das Dekodieren von Paketen wird in `PacketDecoder` markiert).
+
+**Getestet:** Jede Minecraft-Version (1.20.1 – 26.3) wurde ohne Bildschirm gestartet, und alle Mixin-Ziele von OpSec laden (22–31 je Version). 26.3 zusätzlich mit Fabric API 0.168.0 und 0.165.0. Mit 1.20.4 auf einen lokalen Vanilla-Server verbunden: Vanilla-Schlüssel werden normal aufgelöst, ein Mod-Schlüssel (`modmenu.title`) wird mit OpSec-Warnung blockiert, die Tastenbelegungs-Abfrage liefert `E`, und Fallbacks funktionieren. Alle Versionen bauen. Mit der neuesten ExploitPreventer-Version in diesem Release nicht erneut getestet (kein Zugriff auf den EP-Download beim Bauen); die EP-Anbindung nutzt nur EPs öffentliche API und schaltet sich mit einer Warnung ab, falls sich diese API geändert hat.
 
 ### v1.1.9-fork
 

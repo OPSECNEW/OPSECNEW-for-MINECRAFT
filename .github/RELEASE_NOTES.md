@@ -1,13 +1,12 @@
-## 🇬🇧 OpSec New for Minecraft v1.1.9-fork
+## 🇬🇧 OpSec New for Minecraft v1.1.10-fork
 
-**Download:** pick the jar for your Minecraft version below (for 26.3: `opsec-26.3+v1.1.9-fork.jar`) and put it into `.minecraft/mods` together with Fabric API. Remove older OpSec jars first.
+**Download:** pick the jar for your Minecraft version below (for 26.3: `opsec-26.3+v1.1.10-fork.jar`) and put it into `.minecraft/mods` together with Fabric API. Remove older OpSec jars first.
 
-**Highlights**
-- **Works perfectly together with ExploitPreventer** (tested with EP 1.2.1): each protection is handled by exactly one mod and both share OpSec's mod whitelist.
-  - Fixed: server resource pack language keys were not resolved when both mods were installed (servers could detect this).
-  - Fixed: *Spoof as Vanilla*, channel spoofing, known-pack filtering, *Bypass Server Pack Requirement*, the whitelist and *Fake Default Keybinds* were switched off with EP installed — they now stay active.
-- Improvements merged from OpSec Community Edition (tufkan1): better attribution of channels and language files to their mods, longer session tokens and launcher-JSON paste in the account manager.
-- Every push is now built automatically, and releases are published by GitHub Actions.
+**Fixes**
+- **Crash on Minecraft 26.3 with Fabric API 0.168.0 or newer fixed.** Fabric API changed an internal key binding method; OpSec's keybind tracking expected the old one and the game crashed at startup (the crash report often blamed another mod, e.g. Flashback). Works with old and new Fabric API now.
+- **Minecraft 1.20.3–1.20.4:** the protection for incoming chat components failed to apply (Minecraft switched to codecs in 1.20.3). It now uses the same codec-based protection as 1.20.5+.
+
+**Tested:** all 12 builds (1.20.1 – 26.3) start and load every OpSec mixin; 26.3 with Fabric API 0.168.0 and 0.165.0; 1.20.4 on a local vanilla server (key resolution protection works). ExploitPreventer: tested with EP 1.2.1 in v1.1.9-fork; the newest EP version has not been re-tested yet.
 
 **Requirements:** Fabric Loader 0.19.3+ (26.3), Fabric API for your version, Java 25 for 26.x.
 
@@ -15,16 +14,15 @@ Full list of changes: see "Fork changes" in the README.
 
 ---
 
-## 🇩🇪 OpSec New for Minecraft v1.1.9-fork
+## 🇩🇪 OpSec New for Minecraft v1.1.10-fork
 
-**Download:** Lade unten die JAR für deine Minecraft-Version herunter (für 26.3: `opsec-26.3+v1.1.9-fork.jar`) und lege sie zusammen mit der Fabric API in `.minecraft/mods`. Ältere OpSec-Dateien vorher löschen.
+**Download:** Lade unten die JAR für deine Minecraft-Version herunter (für 26.3: `opsec-26.3+v1.1.10-fork.jar`) und lege sie zusammen mit der Fabric API in `.minecraft/mods`. Ältere OpSec-Dateien vorher löschen.
 
-**Neuerungen**
-- **Läuft perfekt zusammen mit ExploitPreventer** (getestet mit EP 1.2.1): Jede Schutzfunktion übernimmt genau eine Mod, und beide nutzen OpSecs Mod-Whitelist.
-  - Behoben: Sprachschlüssel von Server-Resourcepacks wurden mit beiden Mods nicht aufgelöst (Server konnten das erkennen).
-  - Behoben: *Spoof as Vanilla*, Channel Spoofing, Known-Pack Filtering, *Bypass Server Pack Requirement*, die Whitelist und *Fake Default Keybinds* waren mit EP abgeschaltet – sie bleiben jetzt aktiv.
-- Verbesserungen aus OpSec Community Edition (tufkan1) übernommen: bessere Zuordnung von Kanälen und Sprachdateien zu ihren Mods, längere Session-Tokens und Einfügen von Launcher-JSON im Account-Manager.
-- Jeder Push wird jetzt automatisch gebaut, und Releases veröffentlicht GitHub Actions.
+**Behoben**
+- **Absturz auf Minecraft 26.3 mit Fabric API 0.168.0 oder neuer behoben.** Die Fabric API hat eine interne Methode für Tastenbelegungen geändert; OpSecs Tastenbelegungs-Erfassung erwartete die alte, und das Spiel stürzte beim Start ab (der Crash-Report nannte oft eine andere Mod, z. B. Flashback). Funktioniert jetzt mit alter und neuer Fabric API.
+- **Minecraft 1.20.3–1.20.4:** Der Schutz für eingehende Chat-Komponenten griff nicht (Minecraft hat in 1.20.3 auf Codecs umgestellt). Jetzt wird derselbe Codec-basierte Schutz wie ab 1.20.5 genutzt.
+
+**Getestet:** Alle 12 Builds (1.20.1 – 26.3) starten und laden jedes OpSec-Mixin; 26.3 mit Fabric API 0.168.0 und 0.165.0; 1.20.4 auf einem lokalen Vanilla-Server (Schutz vor Key-Resolution funktioniert). ExploitPreventer: mit EP 1.2.1 in v1.1.9-fork getestet; die neueste EP-Version ist noch nicht erneut getestet.
 
 **Voraussetzungen:** Fabric Loader 0.19.3+ (26.3), Fabric API für deine Version, Java 25 für 26.x.
 

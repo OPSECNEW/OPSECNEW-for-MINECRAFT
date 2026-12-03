@@ -25,6 +25,36 @@ public class ComponentSerializationMixin {
         return new OpsecComponentCodec(original.call(name, body));
     }
 }
+//?} else if >=1.20.3 {
+/*import aurick.opsec.mod.protection.OpsecComponentCodec;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.serialization.Codec;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+import java.util.function.Function;
+
+// 1.20.3-1.20.4: components already use ComponentSerialization.CODEC (network: NBT via
+// FriendlyByteBuf.readComponent), but the recursive codec is built with ExtraCodecs.recursive
+// instead of DFU's Codec.recursive. Component$Serializer is only a static JSON helper here, so the
+// old Gson-adapter hook below no longer applies (it failed with "non-static callback ... static method").
+@Mixin(ComponentSerialization.class)
+public class ComponentSerializationMixin {
+
+    @WrapOperation(
+        method = "<clinit>",
+        at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/util/ExtraCodecs;recursive(Ljava/lang/String;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;"))
+    private static Codec<Component> opsec$wrapRecursive(String name,
+            Function<Codec<Component>, Codec<Component>> body,
+            Operation<Codec<Component>> original) {
+        return new OpsecComponentCodec(original.call(name, body));
+    }
+}
+*/
 //?} else {
 /*
 import aurick.opsec.mod.protection.OpsecFromPacketAccess;

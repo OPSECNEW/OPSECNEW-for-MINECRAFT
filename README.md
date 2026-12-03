@@ -327,7 +327,9 @@ Minecraft sends telemetry to Mojang, such as game events, performance metrics, c
 
 **Fixed: crash on Minecraft 26.3 with Fabric API 0.168.0 or newer.** Fabric API 0.168.0+26.3 changed the internal method `KeyMappingRegistryImpl.registerKeyMapping` (it now takes an extra `KeyMappingContext` argument). OpSec's keybind-tracking mixin expected the old signature, so the game crashed while starting as soon as any mod registered a key binding (the crash report often names that mod, e.g. Flashback, rather than OpSec). The mixin now reads the key binding from the return value and works with both old and new Fabric API versions. Minecraft 1.20–26.2 builds are unchanged in behaviour.
 
-**Testing:** headless 26.3 client with Fabric API 0.168.0 and 0.165.0: all 31 mixin targets load, the game starts, and mod keybinds are still recorded. All versions build.
+**Fixed: Minecraft 1.20.3–1.20.4 build.** Minecraft 1.20.3 moved text components to the codec system, so OpSec's old Gson-based hook for incoming chat components no longer matched and the mixin failed to apply as soon as Minecraft loaded that class. The 1.20.3–1.20.4 build now uses the same codec-based protection as 1.20.5+ (wrapping `ComponentSerialization.CODEC` and marking packet decoding in `PacketDecoder`).
+
+**Testing:** every Minecraft target (1.20.1 – 26.3) was started headless and all OpSec mixin targets load (22–31 per version). 26.3 additionally with Fabric API 0.168.0 and 0.165.0. 1.20.4 joined a local vanilla server: vanilla keys resolve normally, a mod key (`modmenu.title`) is blocked with an OpSec alert, the keybind probe returns `E`, and fallbacks work. All versions build. Not re-tested with the newest ExploitPreventer version in this release (no access to the EP download during the build); the EP bridge only uses EP's public API and turns itself off with a warning if that API has changed.
 
 ### v1.1.9-fork
 
