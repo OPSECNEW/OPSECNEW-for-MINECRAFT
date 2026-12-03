@@ -10,7 +10,7 @@
 <p align="center">
 <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-1.20%20%E2%80%93%2026.3-3C8527">
 <img alt="Loader" src="https://img.shields.io/badge/Loader-Fabric-DBD0B4">
-<img alt="Version" src="https://img.shields.io/badge/Version-1.1.9--fork-6e5494">
+<img alt="Version" src="https://img.shields.io/badge/Version-1.1.10--fork-6e5494">
 <img alt="Lizenz" src="https://img.shields.io/badge/Lizenz-GPL--3.0-blue">
 </p>
 
@@ -322,6 +322,12 @@ Aus [No Chat Reports](https://modrinth.com/mod/no-chat-reports).
 Minecraft sendet Telemetriedaten an Mojang, etwa Spielereignisse, Leistungswerte, Client-Einstellungen und Nutzungsstatistiken. Mit aktiver Telemetrie-Blockierung unterbindet OpSec das. Auf das Spielen hat das keine Auswirkung.
 
 ## Änderungen im Fork
+
+### v1.1.10-fork
+
+**Behoben: Absturz auf Minecraft 26.3 mit Fabric API 0.168.0 oder neuer.** Fabric API 0.168.0+26.3 hat die interne Methode `KeyMappingRegistryImpl.registerKeyMapping` geändert (sie hat jetzt ein zusätzliches `KeyMappingContext`-Argument). Das Mixin, mit dem OpSec Tastenbelegungen von Mods erfasst, erwartete noch die alte Signatur. Deshalb stürzte das Spiel beim Start ab, sobald eine Mod eine Tastenbelegung registrierte (der Crash-Report nennt oft diese Mod, z. B. Flashback, statt OpSec). Das Mixin liest die Tastenbelegung jetzt aus dem Rückgabewert und funktioniert mit alten und neuen Fabric-API-Versionen. Die Builds für Minecraft 1.20–26.2 verhalten sich unverändert.
+
+**Getestet:** Client ohne Bildschirm auf 26.3 mit Fabric API 0.168.0 und 0.165.0: Alle 31 Mixin-Ziele laden, das Spiel startet, und Tastenbelegungen von Mods werden weiterhin erfasst. Alle Versionen bauen.
 
 ### v1.1.9-fork
 

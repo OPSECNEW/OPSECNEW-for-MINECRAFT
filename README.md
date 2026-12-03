@@ -10,7 +10,7 @@
 <p align="center">
 <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-1.20%20%E2%80%93%2026.3-3C8527">
 <img alt="Loader" src="https://img.shields.io/badge/Loader-Fabric-DBD0B4">
-<img alt="Version" src="https://img.shields.io/badge/Version-1.1.9--fork-6e5494">
+<img alt="Version" src="https://img.shields.io/badge/Version-1.1.10--fork-6e5494">
 <img alt="License" src="https://img.shields.io/badge/License-GPL--3.0-blue">
 </p>
 
@@ -322,6 +322,12 @@ From [No Chat Reports](https://modrinth.com/mod/no-chat-reports).
 Minecraft sends telemetry to Mojang, such as game events, performance metrics, client configuration and usage statistics. With telemetry blocking on, OpSec stops this. Gameplay is not affected.
 
 ## Fork changes
+
+### v1.1.10-fork
+
+**Fixed: crash on Minecraft 26.3 with Fabric API 0.168.0 or newer.** Fabric API 0.168.0+26.3 changed the internal method `KeyMappingRegistryImpl.registerKeyMapping` (it now takes an extra `KeyMappingContext` argument). OpSec's keybind-tracking mixin expected the old signature, so the game crashed while starting as soon as any mod registered a key binding (the crash report often names that mod, e.g. Flashback, rather than OpSec). The mixin now reads the key binding from the return value and works with both old and new Fabric API versions. Minecraft 1.20–26.2 builds are unchanged in behaviour.
+
+**Testing:** headless 26.3 client with Fabric API 0.168.0 and 0.165.0: all 31 mixin targets load, the game starts, and mod keybinds are still recorded. All versions build.
 
 ### v1.1.9-fork
 

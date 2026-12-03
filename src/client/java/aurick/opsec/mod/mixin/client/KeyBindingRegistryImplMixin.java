@@ -34,12 +34,18 @@ public class KeyBindingRegistryImplMixin {
      * Track mod keybind registration with mod ID.
      */
     //? if >=26.1 {
-    /*@Inject(method = "registerKeyMapping", at = @At("RETURN"))*/
+    /*// Fabric API 0.168.0+26.3 changed registerKeyMapping(KeyMapping) to
+    // registerKeyMapping(KeyMapping, KeyMappingContext). The handler takes no target
+    // arguments so it matches both signatures; the method returns the registered mapping.
+    @Inject(method = "registerKeyMapping", at = @At("RETURN"))
+    private static void opsec$onKeybindRegister(CallbackInfoReturnable<KeyMapping> cir) {
+        KeyMapping keyBinding = cir.getReturnValue();
+    */
     //?} else {
     @SuppressWarnings("UnresolvedMixinReference")
     @Inject(method = "registerKeyBinding", at = @At("RETURN"))
-    //?}
     private static void opsec$onKeybindRegister(KeyMapping keyBinding, CallbackInfoReturnable<KeyMapping> cir) {
+    //?}
         if (keyBinding == null) return;
         
         // Determine which mod is registering this keybind via stack trace
